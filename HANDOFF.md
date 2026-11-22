@@ -32,9 +32,9 @@ Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
 - `tactile/legtest.py [PORT] cols|rows [TH]` logs which legs light during a leg test.
 
 ## Column FPC status (2026-11-22 evening)
-- NOT direct-soldered. The user desoldered a connector from another board and soldered it on FPC2. The column FPC is plugged into it.
+- NOT direct-soldered. The user desoldered a connector from another board and soldered it on FPC2. The FPC is NOT plugged in yet: legtest touches the connector pins.
 - legtest cols (threshold 20): missing legs 2-5, 8, 10, 25-32. Some lit legs read about 105, the others about 253.
-- U2: a wire on a chip leg is detected. The meter beeps from the chip leg to the FPC. A wire on the FPC side is not detected. Suspect: contact pressure in the connector, or flux / oxide on the contact point.
+- U2: a wire on a chip leg is detected. The meter beeps from the chip leg to the connector pin. A light wire touch on the connector pin is not detected. Suspect: lifted connector legs (probe pressure closes the gap), same as the earlier open-leg history.
 - U5: all 8 legs missing. A wire directly on U5 pin 7 is not detected. U5 supply voltages are correct. Next check: U4 pin 9 -> U5 pin 14 (SER), U4/U5 pins 11 and 12 (clocks).
 - Cleaning: CRC QD Electronic Cleaner, power off, local spray + brush.
 
