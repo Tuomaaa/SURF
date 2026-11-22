@@ -11,7 +11,7 @@
 
 张老师好，冒昧私信。看到您写的在 Yu She 老师组做访问学者的后记，我是 Rose-Hulman ECE 的本科生 Thomas，正准备申请明年 Purdue SURF，想去 Yu She 老师组。
 
-直说吧，我想在套磁前对这个方向有足够的 background，手上也有一个能拿得出手的 work，所以读了您和 Kaidi 的 TacVLA，在自己的 SO-101 + FlexiTac 上搭了一套类似的 in-box picking 平台（附图是传感器装在夹爪上的 heatmap）。论文 limitation 里提到 binary threshold gating 没法做渐进或可学习的调整，这正是我想接着做的点：用 tactile 总压力加 gripper position error 做一个 2-state Bayes filter，输出接触概率 p_t，当 soft gate 用。
+我想在套磁前对这个方向有足够的 background，手上也有一个能拿得出手的 work，所以读了您和 Kaidi 的 TacVLA，在自己的 SO-101 + FlexiTac 上搭了一套类似的 in-box picking 平台（附图是传感器装在夹爪上的 heatmap）。论文 limitation 里提到 binary threshold gating 没法做渐进或可学习的调整，这正是我想接着做的点：用 tactile 总压力加 gripper position error 做一个 2-state Bayes filter，输出接触概率 p_t，当 soft gate 用。
 
 想请教两个问题：
 1. 你们试过 soft 或 learnable gating 吗？如果试过，主要的坑在哪，比如 pre-contact 噪声漏进来，或者训练时 gate 学塌了？
