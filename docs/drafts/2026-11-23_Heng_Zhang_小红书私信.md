@@ -9,12 +9,14 @@
 
 ## 正文
 
-张老师好，冒昧私信。看到您写的在 Yu She 老师组做访问学者的后记，我是 Rose-Hulman ECE 的本科生 Thomas，正准备申请明年 Purdue SURF，想去 Yu She 老师组。
+张老师好！刷到您在 Yu She 老师组访问的后记，冒昧私信一下～
 
-我想在套磁前对这个方向有足够的 background，手上也有一个能拿得出手的 work，所以读了您和 Kaidi 的 TacVLA，在自己的 SO-101 + FlexiTac 上搭了一套类似的 in-box picking 平台（附图是传感器装在夹爪上的 heatmap）。论文 limitation 里提到 binary threshold gating 没法做渐进或可学习的调整，这正是我想接着做的点：用 tactile 总压力加 gripper position error 做一个 2-state Bayes filter，输出接触概率 p_t，当 soft gate 用。
+我是 Rose-Hulman ECE 的本科生 Thomas，打算申请明年 Purdue SURF 去 Yu She 老师组。想先把这个方向摸透、手上做出点东西再去联系老师，所以最近在自己的 SO-101 + FlexiTac 上复现 TacVLA 的 in-box picking（附图是夹爪上的 heatmap）。
 
-想请教两个问题：
-1. 你们试过 soft 或 learnable gating 吗？如果试过，主要的坑在哪，比如 pre-contact 噪声漏进来，或者训练时 gate 学塌了？
-2. binary gate 已经把 in-box picking 从 40% 提到 70%，如果 soft gate 只再提高一点，一般用什么指标或多少次 trial 来证明区别？
+TacVLA 的 limitation 里提到 binary threshold gate 没法渐进调整，我想接着做这一点：用 tactile 压力加 gripper position error 跑一个 Bayes filter，把接触概率 p_t 当 soft gate 用。
 
-打扰了，谢谢！
+想请教您两个问题：
+一是你们当时有没有试过 soft 或 learnable 的 gate，踩过什么坑？
+二是 binary gate 已经把成功率从 40% 拉到 70%，soft gate 如果只再好一点，一般怎么证明区别？
+
+谢谢老师！
