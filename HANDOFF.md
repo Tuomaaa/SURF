@@ -1,0 +1,58 @@
+# Handoff: F103 tactile readout bring-up (updated 2026-11-22)
+
+Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
+
+## Verified
+- Build: VS Code STM32 bundle tools in `~/AppData/Local/stm32cube/bundles` (gnu-tools-for-stm32 14.3.1, cmake, ninja). `cmake --preset Debug && cmake --build --preset Debug` in firmware/.
+- Flash: `STM32_Programmer_CLI -c port=SWD mode=UR -w build/Debug/firmware.elf -v -rst`. ST-Link is plugged in only while flashing; its absence is normal.
+- Serial: CH343 = COM13, 2 Mbaud. Mode 0 stream: 514-byte frames, no misalignment.
+- 595 chain works after the CLK short fix (mode 4, meter readings all correct).
+- Column mapping: U2 QA -> c0, U3 QA -> c8, U3 QB -> c9. Columns are in SC1..SC32 order, no remap.
+- Row 0 (4067 I0) verified. The other 15 mux channels were never verified on the board itself.
+
+## Old board: row FPC fault
+- Wire from U2 QA touched to the row FPC electrodes: only r5, r7, r8, r9, r10 conduct. Not a contiguous group, so FPC thickness / loose fit does not explain it.
+- User's diagnosis: FPC1 connector solder joints. The corners were soldered first, the middle lifted, cold joints.
+- User is soldering a NEW readout board. All Mouser parts are used up; reorder is on the schedule (todo td-5mnf).
+
+## New board status (2026-11-21)
+- Soldered, Dupont wires fixed (A0, D4/D5 swapped, D7). Mux side OK: rows r0-r11 pass the leg test. Sensor row FPC has only 12 pins, so r12-r15 are unused.
+- 32-pin connector: about 1/3 of the legs were open after each rework. In the last rework two legs came off. No FPC connectors are left.
+- Suspected root cause (NOT verified): the board footprints are for the LCSC parts in BOM_32x16.csv (FFC05001-16SBB124W5M C2856801, THD0515-32CL-SN C283153). The parts used were Mouser Hirose FH12. Board FPC2 pads: 0.3 x 1.2 mm, 0.5 mm pitch, mounting pads 1.5 x 1.8 mm, 2.7 mm behind the signal pad row (from gerber_x paste layer). I could not get the FH12 datasheet (Hirose 403, Arrow mirror timed out), so the land patterns were not compared.
+- FH12 vs board footprint (KiCad lib vs gerber): mounting tab is 3.25 mm from the signal row on FH12, 2.7 mm on the board (32-pin); about 0.85 mm off on the 16-pin. Partial explanation for the open legs. No DigiKey/Mouser part in the KiCad lib matches the board footprint.
+- I later withdrew the footprint-offset theory: a uniform offset cannot cause scattered opens. The likely cause is height (mounting-tab solder lifts the body) or dry pads after solder wick.
+- Decision (2026-11-22): JLC PCBA rejected (cost). FH12 reordered from Mouser as spares. Meanwhile the column sensor FPC is soldered directly to the FPC2 pads. If that works, keep it; do not swap to FH12.
+- JLC order files stay in `reference/readout_board_32x16/jlc_order/` in case they are needed.
+- Pad goes on the fixed jaw (changed 2026-11-22, see CLAUDE.md). Jaw-to-jaw contact at full close is real signal: label it "no object contact" (gripper position tells it apart).
+
+## Week plan to 2026-11-30 (in the IIIITTTTI schedule)
+- 11/22 H1 bench imaging, H2 mount on jaw + cable test. 11/23 capture setup, sync logging script, 50 demos with tactile, submit SmolVLA vision-only training at night.
+- 11/24 camera ground truth + milestone 1 offline compare. 11/25 baseline eval x20, online p_t.
+- 11/26-11/28 milestone 2 (binary gate vs soft gate, same SmolVLA). 11/29 email draft. 11/30 send to Yu She; hard time deadline 12/4.
+- `tactile/legtest.py [PORT] cols|rows [TH]` logs which legs light during a leg test.
+
+## Next (in order), on the new board
+Steps 1-2 of the old list are done (595 chain, rows r0-r11). The user does H1 on 2026-11-22.
+1. User solders the column sensor FPC directly to the FPC2 pads.
+2. Mode 0 + `python tactile/legtest.py COM13 cols`: wire on 4067 pin 9 (I0), touch each column electrode on the sensor FPC. Expect r0 c(k-1), 32/32, no other row.
+3. Plug the row FPC: two-FPC direct contact (no film), then with Velostat.
+4. Heatmap (`tactile/heatmap.py COM13`): a press lights only near that spot, no streaks on neighbor rows/cols, stable baseline. Then tune or revert SETTLE_US / sampling.
+5. H2: mount on the fixed jaw. Move arm and wrist through the workspace and open/close the gripper (not fully): no false signal. Full close: signal is expected.
+6. Sync logging script (LeRobot record + tactile, timestamps aligned). Check how LeRobot takes a custom sensor first; this is the most uncertain item.
+
+## Other pending items
+- Heng Zhang XHS DM draft: `docs/drafts/2026-11-23_Heng_Zhang_小红书私信.md`. Send 11/23 with a heatmap photo.
+- Full session notes for 11/21-22: `docs/process/08_2026-11-22_座子决定_一周计划_Heng私信.md`.
+
+## Current firmware state (Core/Src/tactile_scan.c)
+- `TACTILE_DEBUG 0` (binary stream) is flashed.
+- `SETTLE_US 20` and ADC sampling 239.5 cycles (set in tactile_init). Test values, not tuned.
+
+## Tools
+- `tactile/rawview.py [PORT] [FULL_SCALE]`: live raw view, no baseline or threshold.
+- `tactile/rawprobe.py [PORT] [SECONDS]`: max taxel and stats as text.
+- `tactile/heatmap.py [PORT]`: official fast_32_16.py with port argument.
+
+## User notes
+- Chinese replies, English technical terms. Conclusions first, verify before claiming.
+- No trivial confirmations. Do not rush; one debug step at a time. Check docs myself before asking.

@@ -1,0 +1,227 @@
+﻿FlexiTac Hardware Fabrication Guide
+Binghao Huang¹, Yunzhu Li¹
+¹Columbia University
+March 2026
+Simple but Works!
+
+
+  Get Your Tactile Sensor in 3 mins!
+Resources
+Contact
+Please email binghao.huang@columbia.edu for any questions.
+Hardware Code
+FlexiTac_Hardware_Repo
+Bill of Materials
+
+
+ID
+	Part Name
+	Quantity
+	Link
+	Price / Unit
+	Tactile Sensor
+	~$4
+	1
+	Top and Bottom FPC (Key Component)
+	1
+	FPC Service
+	$2.5
+	2
+	Polyimide (4 inch X 108 FT) 
+	0.01
+	https://amazon.com
+	$21.98
+	3
+	Pressure-Sensitive Conductive Sheet (Velostat/Linqstat)
+	0.05
+	https://www.adafruit.com/product/1361
+	$4.95
+	4
+	Adhesive Laminating Sheets
+	0.01
+	https://amazon.com
+	$6.29
+	Readout Board
+	~$30
+	5
+	PCB Board (Key Component)
+	1
+	PCB Services
+	$5
+	6
+	Arduino Nano
+	1
+	https://amazon.com
+	$25.10
+	Tools and Others
+	~10$
+	7
+	Flexible Cable 32 pin
+	1
+	https://amazon.com
+	$5.09 (5 pack)
+	8
+	Flexible Cable 16 pin
+	1
+	https://amazon.com
+	$6.09 (5 pack)
+	9
+	Mini USB Cable
+	1
+	https://amazon.com
+	$11.99 (2 Pac)
+	10
+	20 Pin FFC Extender
+	1
+	https://www.adafruit.com
+	$0.95
+	11
+	40 Pin FFC Extender
+	1
+	https://www.adafruit.com
+	$0.95
+	12
+	FFC Extender (easy install)
+	2
+	https://www.aliexpress.us/
+	$0.55-0.88
+	Note: The Adafruit FFC extenders (IDs 10 and 11) used in the video are compact, but they require careful alignment and some practice during installation. We also provide an alternative extender from AliExpress (ID 12) that is easier to install, although it is bulkier. When ordering from AliExpress, select the 16-pin and 32-pin specifications.
+
+
+PCB Related Files
+Part
+	Link
+	FPC
+	  
+
+	
+
+
+
+
+
+
+
+
+
+Top FPC
+	
+
+
+
+
+
+
+
+
+
+Gerber_Top_FPC_2026-03-02.zip
+	  
+
+	
+
+
+
+
+
+
+
+Bottom FPC
+	
+
+
+
+
+
+
+
+Gerber_Bottom_FPC_2026-03-02.zip
+	Reading Board 32x16 (This one is enough for reading above sensor)
+	  
+
+	Circuit Drawing
+	tactile_reading_board_32x16.pdf
+	Gerber File
+	Gerber_16_32.zip
+	Bom
+	BOM_05mm_FFC_16_32_1mux_4sr_2025-11-01.csv
+	Pick and Place
+	PickAndPlace_PCB_05mm_FFC_16_32_1mux_4sr_2025-11-01.csv
+	Reading Board 32x32 (Develop purpose)
+	  
+
+	Circuit Drawing
+	Tactile Reading Board 32x32.pdf
+	Gerber File
+	Gerber_32_32.zip
+	Bom
+	BOM_32_32.xlsx
+	Pick and Place
+	PickAndPlace_32_32.xlsx
+	Sensor Fabrication Step-by-Step Guide
+Fabrication time: < 3 mins
+Youtube Video: FlexiTac: An Open-Source, Scalable Tactile Solutionfor Robotic Systems
+Overview of Materials:
+  Step 1 — Attach FPC to Lamination Sheet and Align
+Take a pre-cut lamination sheet, and attach the top FPC onto it. Do the same for the bottom FPC. Please align the corners exactly like this.
+      
+  
+
+Step 2 — Stack Velostat with FPC
+Place the Velostat in the middle between the two prepared layers. Once it’s centered, the sensor stack is basically functional.
+  
+  
+
+Step 3 — Seal Edges with Polyimide
+Now we make it more robust so it lasts longer in real experiments. We seal the border using polyimide. 
+            Step 4 — Connect to Readout Board
+Next is connecting the sensor to the readout electronics. First, insert the sensor’s golden fingers into the connector. Then connect the connector to the readout board using the FFC cable.
+  
+
+  
+  
+
+
+  
+
+FPC Manufacturing Guide
+Step 1
+Upload the Gerber file to the PCB manufacturer. Choose the "Flex" option.  Select the amount you want to order.  Select flexible PCB specifics: 0.2mm
+  
+
+  Step 2
+Select High-spec Options: Golden Finger: Yes; Golden Finger Thickness: 0.3mm
+  Step 3
+Repeat Steps 1 and 2 to prepare the bottom FPC. At a 100-unit scale, the cost is about $2.57 per pair.
+  
+
+Reading Board Manufacturing Guide
+Step 1
+Upload the Gerber file to the PCB manufacturer. Choose the "PCB Assembly Bottom" option.
+  
+
+  
+
+Step 2
+Upload the BOM (Bill of Materials) file and the Pick-and-Place file. Ensure all components are available。
+  
+
+
+
+  
+
+
+
+Step 3
+Review the PCB assembly draft and the 3D rendering to confirm everything is correct.
+  
+
+
+
+Step 4
+Check the order price for the sensor, which reflects the total cost for 5 units. Place the order, and expect a delivery time of approximately one week.  
+
+
+
+
+Troubleshooting

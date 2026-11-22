@@ -1,0 +1,18 @@
+# Raw logs and recordings
+data/
+tactile/legtest_result.txt
+*.log
+
+# Build output
+firmware/build/
+__pycache__/
+*.pyc
+
+# Large downloads (re-download from the FlexiTac repo / guide if needed)
+reference/flexitac_hw.zip
+reference/hw_guide.html
+
+# Editor / OS
+.vscode/settings.json
+.DS_Store
+Thumbs.db
