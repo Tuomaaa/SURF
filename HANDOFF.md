@@ -31,9 +31,16 @@ Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
 - 11/26-11/28 milestone 2 (binary gate vs soft gate, same SmolVLA). 11/29 email draft. 11/30 send to Yu She; hard time deadline 12/4.
 - `tactile/legtest.py [PORT] cols|rows [TH]` logs which legs light during a leg test.
 
+## Column FPC status (2026-11-22 evening)
+- NOT direct-soldered. The user desoldered a connector from another board and soldered it on FPC2. The column FPC is plugged into it.
+- legtest cols (threshold 20): missing legs 2-5, 8, 10, 25-32. Some lit legs read about 105, the others about 253.
+- U2: a wire on a chip leg is detected. The meter beeps from the chip leg to the FPC. A wire on the FPC side is not detected. Suspect: contact pressure in the connector, or flux / oxide on the contact point.
+- U5: all 8 legs missing. A wire directly on U5 pin 7 is not detected. U5 supply voltages are correct. Next check: U4 pin 9 -> U5 pin 14 (SER), U4/U5 pins 11 and 12 (clocks).
+- Cleaning: CRC QD Electronic Cleaner, power off, local spray + brush.
+
 ## Next (in order), on the new board
 Steps 1-2 of the old list are done (595 chain, rows r0-r11). The user does H1 on 2026-11-22.
-1. User solders the column sensor FPC directly to the FPC2 pads.
+1. Column FPC is on a salvaged connector (see above). Get legtest cols to 32/32.
 2. Mode 0 + `python tactile/legtest.py COM13 cols`: wire on 4067 pin 9 (I0), touch each column electrode on the sensor FPC. Expect r0 c(k-1), 32/32, no other row.
 3. Plug the row FPC: two-FPC direct contact (no film), then with Velostat.
 4. Heatmap (`tactile/heatmap.py COM13`): a press lights only near that spot, no streaks on neighbor rows/cols, stable baseline. Then tune or revert SETTLE_US / sampling.
