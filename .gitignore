@@ -1,6 +1,6 @@
 # Raw logs and recordings
 data/
-tactile/legtest_result.txt
+legtest_result.txt
 *.log
 
 # Build output
