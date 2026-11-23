@@ -33,10 +33,12 @@ Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
 
 ## Column FPC status (2026-11-22 evening)
 - NOT direct-soldered. The user desoldered a connector from another board and soldered it on FPC2. The FPC is NOT plugged in yet: legtest touches the connector pins.
-- legtest cols (threshold 20): missing legs 2-5, 8, 10, 25-32. Some lit legs read about 105, the others about 253.
-- U2: a wire on a chip leg is detected. The meter beeps from the chip leg to the connector pin. A light wire touch on the connector pin is not detected. Suspect: lifted connector legs (probe pressure closes the gap), same as the earlier open-leg history.
-- U5: all 8 legs missing. A wire directly on U5 pin 7 is not detected. U5 supply voltages are correct. Next check: U4 pin 9 -> U5 pin 14 (SER), U4/U5 pins 11 and 12 (clocks).
-- Cleaning: CRC QD Electronic Cleaner, power off, local spray + brush.
+- 2026-11-23 result: legtest cols 31/32. Only leg 32 (U5 QH, pin 7 -> connector pin 32) is missing. Accepted: crop column c31 in software.
+- Root causes found on 11-23:
+  - The VCC Dupont wire (F103 3.3V -> header +5V pin) was intermittent. All 595 pin 16 read 0V, so every reading was 0. Many earlier confusing results were probably this wire. Replace it if readings drop out again.
+  - U5 SER (pin 14) was floating: the DC reading drifted down (0.6V -> 0.46V) while U4 pin 9 (Q'H) read a steady 100 mV in mode 0. U5 got clocks but no data.
+- Lessons: never measure resistance / continuity with power on (595 outputs that are low read as 0 ohm to GND). A beep or a 0V difference between two points does not prove a connection (the meter's 10M input pulls a floating node). In mode 0 a working column output reads about 100 mV DC, a working clock about 30 mV.
+- `tactile/probe_live.py` prints hot columns on every change (legtest.py prints each column only once).
 
 ## Next (in order), on the new board
 Steps 1-2 of the old list are done (595 chain, rows r0-r11). The user does H1 on 2026-11-22.
