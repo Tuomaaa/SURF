@@ -26,9 +26,10 @@ Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
 - Pad goes on the fixed jaw (changed 2026-11-22, see CLAUDE.md). Jaw-to-jaw contact at full close is real signal: label it "no object contact" (gripper position tells it apart).
 
 ## Week plan to 2026-11-30 (in the IIIITTTTI schedule)
-- 11/22 H1 bench imaging, H2 mount on jaw + cable test. 11/23 capture setup, sync logging script, 50 demos with tactile, submit SmolVLA vision-only training at night.
-- 11/24 camera ground truth + milestone 1 offline compare. 11/25 baseline eval x20, online p_t.
-- 11/26-11/28 milestone 2 (binary gate vs soft gate, same SmolVLA). 11/29 email draft. 11/30 send to Yu She; hard time deadline 12/4.
+- Replanned 11/25: Mouser parts arrive Fri 11/27 (USPS).
+- 11/26-27 before parts: capture setup, recording script with vision (tactile hook left open), cluster smolvla extras + async inference, tactile encoder + gating code.
+- 11/27 actuator on + bench imaging. 11/28 mount on fixed jaw, tactile alignment in the recording script, 50 demos with tactile, submit SmolVLA vision-only training at night.
+- 11/29 camera ground truth, milestone 1, online p_t. 11/30 baseline eval x20. 12/1 send to Yu She. 12/2-3 milestone 2 (stretch). Hard deadline 12/4.
 - `tactile/legtest.py [PORT] cols|rows [TH]` logs which legs light during a leg test.
 
 ## Column FPC status (2026-11-22 evening)
@@ -51,7 +52,7 @@ Steps 1-2 of the old list are done (595 chain, rows r0-r11). The user does H1 on
 6. Sync logging script (LeRobot record + tactile, timestamps aligned). Check how LeRobot takes a custom sensor first; this is the most uncertain item.
 
 ## Other pending items
-- Heng Zhang XHS DM draft: `docs/drafts/2026-11-23_Heng_Zhang_小红书私信.md`. Send 11/23 with a heatmap photo.
+- Heng Zhang XHS DM draft: `docs/drafts/2026-11-23_Heng_Zhang_小红书私信.md`. Planned for 11/23, not sent yet (as of 11/25).
 - Full session notes for 11/21-22: `docs/process/08_2026-11-22_座子决定_一周计划_Heng私信.md`.
 
 ## Current firmware state (Core/Src/tactile_scan.c)

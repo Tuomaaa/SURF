@@ -9,7 +9,7 @@ Purdue SURF 2027（Yu She 组）tactile 项目的整理记录。来源：SURF Pr
 4. `process/`：每个对话的完整过程记录（谁提了什么、Thomas 怎么纠正、为什么改）。
 
 ## 一句话现状
-贡献 = 用 learned Bayes filter 代替 TacVLA 的二值接触 gate；硬件是 FlexiTac FPC + 官方读出板 + F103 + CH343；F103 链路已通；32-pin 座子焊坏，列 FPC 改成直焊（11/22）；baseline 是 SmolVLA vision-only；一周计划到 11/29，11/30 给 Yu She 发邮件（12/4 硬线）；推荐人是 Berry（一封）。草稿在 `drafts/`。
+贡献 = 用 learned Bayes filter 代替 TacVLA 的二值接触 gate；硬件是 FlexiTac FPC + 官方读出板 + F103 + CH343；F103 链路已通；列 FPC 用拆来的座子，列测试 31/32（11/23）；座子压盖丢了，等 Mouser 11/27 到货；baseline 是 SmolVLA vision-only；12/1 给 Yu She 发邮件（12/4 硬线）；推荐人是 Berry（一封）。草稿在 `drafts/`。
 
 ## 维护
 - 有新决定时更新 `00_决策总表.md`，旧的挪进"已放弃"。
