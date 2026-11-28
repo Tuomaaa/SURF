@@ -40,6 +40,7 @@ Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
   - U5 SER (pin 14) was floating: the DC reading drifted down (0.6V -> 0.46V) while U4 pin 9 (Q'H) read a steady 100 mV in mode 0. U5 got clocks but no data.
 - Lessons: never measure resistance / continuity with power on (595 outputs that are low read as 0 ohm to GND). A beep or a 0V difference between two points does not prove a connection (the meter's 10M input pulls a floating node). In mode 0 a working column output reads about 100 mV DC, a working clock about 30 mV.
 - `tactile/probe_live.py` prints hot columns on every change (legtest.py prints each column only once).
+- 2026-11-28: actuator replaced, both sensor FPCs plugged in. legtest on the sensor electrodes: rows pass, columns 31/32 (only c31 / leg 32 missing, accepted, crop in software). Next: Velostat heatmap, then H2.
 - 2026-11-23: the connector's locking actuator (lid) was lost. Plan: take one from the new Mouser FH12 parts when they arrive (fits only if same series and pin count). Until then the FPC can be held in with Kapton for bench tests only.
 
 ## Next (in order), on the new board
