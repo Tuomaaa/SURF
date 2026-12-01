@@ -29,7 +29,7 @@ Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
 - Replanned 11/25: Mouser parts arrive Fri 11/27 (USPS).
 - 11/26-27 before parts: capture setup, recording script with vision (tactile hook left open), cluster smolvla extras + async inference, tactile encoder + gating code.
 - 11/27 actuator on + bench imaging. 11/28 mount on fixed jaw, tactile alignment in the recording script, 50 demos with tactile, submit SmolVLA vision-only training at night.
-- 11/29 camera ground truth, milestone 1, online p_t. 11/30 baseline eval x20. 12/1 send to Yu She. 12/2-3 milestone 2 (stretch). Hard deadline 12/4.
+- 11/29 camera ground truth, milestone 1, online p_t. Replanned 11/30: email hard deadline moved to Mon 12/7 (see docs/01).
 - `tactile/legtest.py [PORT] cols|rows [TH]` logs which legs light during a leg test.
 
 ## Column FPC status (2026-11-22 evening)
