@@ -1,6 +1,32 @@
-# Handoff: F103 tactile readout bring-up (updated 2026-11-22)
+# Handoff: SURF tactile project (updated 2026-12-05)
 
 Read CLAUDE.md first. Pin map and CubeMX settings are in firmware/README.md.
+
+## Start here: Ubuntu recording machine (2026-12-05)
+Work moves from the Windows laptop to the Ubuntu laptop that drives the robot. The Windows session is not needed for recording. Code reaches the Ubuntu machine through GitHub (Tuomaaa/SURF). Data (`data/`, datasets) is never committed.
+
+Status:
+- Hardware done: pad superglued on the fixed jaw, readout board on the gripper body, F103 hangs on its Dupont wires (hot glue on the pin ends). Idle preload is small and stable (see the 12-05 entry below).
+- Front camera: on the wall, top-down; sees arm, gripper, box entrance and bowl, not the box interior (intended). Wrist camera mounted. Box lies on its side, opening toward the arm; dark inside on purpose.
+- USB: laptop USB-C goes to the dock, charger into the dock's PD port. Cameras on the laptop's USB-A ports where possible; arms and tactile on the dock.
+- Cluster ready: `policy/cluster/train_smolvla.sbatch` (copy at ~/surf/cluster/), smoke test passed.
+- Not written yet: contact ground-truth labeling tool, M1 analysis (TacVLA threshold / improved threshold / Bayes filter), async inference config for eval.
+- Email to Yu She: hard deadline 12/7 (Mon). Claude proposed moving it to 12/10; Thomas has not decided.
+
+Next steps, in order:
+1. Serial ports: use `/dev/serial/by-id/...` paths for both arm boards and the tactile CH343 (ttyACM numbers change on replug). Tactile: CH343, 2 Mbaud, frames 0xAA 0x55 + 512 bytes (16 rows x 32 cols, uint8). Use rows r0-r11 and cols c0-c30 only.
+2. Cameras: `lerobot-find-cameras opencv`, fix the index or path of front and wrist. Keep the names `front` and `wrist` (the sbatch RENAME maps them to camera1 / camera2).
+3. One teleop pass through the whole task: front view keeps the bowl visible at place, nothing hits the camera, wrist view inside the box shows the jaw/object contact after offline brightening (needed for ground truth). Webcams auto-expose; check the real image.
+4. Tap test for the camera vs tactile offset: press the pad in view of the wrist camera, compare the video frame of first contact with the tactile rise. Pass the result to `tactile/align_tactile.py --offset_ms`.
+5. Two test episodes with `tactile/record_with_tactile.py` (same args as lerobot-record plus `--tactile.port`), then `python tactile/align_tactile.py <dataset_root>`. Check the tactile rate (~41-48 Hz), lag, and that no `[tactile] WARNING` appeared. This wrapper has never run on the real robot: expect to debug it.
+6. 50 demos. Dataset root suggestion: ~/surf/data/inbox_v1, repo_id thomas/inbox_v1. Re-record an episode if the tactile warning appears.
+7. Copy the dataset to the cluster `~/surf/data/inbox_v1`, then `DS=inbox_v1 sbatch ~/surf/cluster/train_smolvla.sbatch`. Use only the GPU Slurm assigns.
+8. Ground-truth labels + M1 offline; baseline eval x20 with async inference.
+
+Tactile handling rules (from the tests below):
+- After a press about 30% of the signal stays for >30 s, and the idle baseline shifts between sessions. Re-baseline at the start of each episode (gripper open, first ~0.5 s). Raw frames are all kept, so this is done in analysis, not in the recorder.
+- Do not touch or re-mount the pad stack until the demos and eval are done.
+- `tactile/heatmap.py` window does not close with its X button: kill the python process.
 
 ## Verified
 - Build: VS Code STM32 bundle tools in `~/AppData/Local/stm32cube/bundles` (gnu-tools-for-stm32 14.3.1, cmake, ninja). `cmake --preset Debug && cmake --build --preset Debug` in firmware/.
