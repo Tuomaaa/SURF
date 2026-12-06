@@ -20,7 +20,7 @@ Next steps, in order:
 4. Tap test for the camera vs tactile offset: press the pad in view of the wrist camera, compare the video frame of first contact with the tactile rise. Pass the result to `tactile/align_tactile.py --offset_ms`.
 5. Two test episodes with `tactile/record_with_tactile.py` (same args as lerobot-record plus `--tactile.port`), then `python tactile/align_tactile.py <dataset_root>`. Check the tactile rate (~41-48 Hz), lag, and that no `[tactile] WARNING` appeared. This wrapper has never run on the real robot: expect to debug it.
 6. 50 demos. Dataset root suggestion: ~/surf/data/inbox_v1, repo_id thomas/inbox_v1. Re-record an episode if the tactile warning appears.
-7. Copy the dataset to the cluster `~/surf/data/inbox_v1`, then `DS=inbox_v1 sbatch ~/surf/cluster/train_smolvla.sbatch`. Use only the GPU Slurm assigns.
+7. The Ubuntu machine cannot reach the cluster (no VPN). The Windows (Rose laptop) session relays the dataset with `scp -3` to `~/surf/data/inbox_v1`, checks md5, then runs `DS=inbox_v1 sbatch ~/surf/cluster/train_smolvla.sbatch`. Use only the GPU Slurm assigns. Cluster rules: `docs/03_cluster注意事项.md`.
 8. Ground-truth labels + M1 offline; baseline eval x20 with async inference.
 
 Tactile handling rules (from the tests below):
