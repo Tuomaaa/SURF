@@ -1,0 +1,11 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,230,233,"hand moves the board rail onto the pad, partly occluded by hand shadow"
+0,release,370,372,occluded during pickup
+1,onset,89,92,"hand moves the board rail onto the pad, partly occluded by hand shadow"
+1,release,289,296,motion blur during pickup
+2,onset,92,97,visible gap closes along the board rail
+2,release,190,194,occluded during pickup
+3,onset,100,106,"hand moves the board rail onto the pad, partly occluded by hand shadow"
+3,release,254,260,motion blur during pickup
+4,onset,123,131,"hand moves the board rail onto the pad, partly occluded by hand shadow"
+4,release,315,318,occluded during pickup

@@ -1,0 +1,21 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,144,147,moving jaw reaches its held angle with the die against the pad
+0,release,309,312,die is free as the jaw opens
+1,onset,90,93,moving jaw reaches its held angle with the die against the pad
+1,release,263,266,die is free as the jaw opens
+2,onset,138,140,"jaw reaches held angle and die stops shifting, Thomas confirmed onset"
+2,release,272,275,die is free as the jaw opens
+3,onset,170,173,moving jaw reaches its held angle with the die against the pad
+3,release,268,271,die is free as the jaw opens
+4,onset,104,107,moving jaw reaches its held angle with the die against the pad
+4,release,269,272,die is free as the jaw opens
+5,onset,88,91,die is briefly held at the distal pad corner before slipping
+5,release,103,115,occluded at the distal corner while the die turns and escapes the jaw tip
+6,onset,78,81,moving jaw reaches its held angle with the die against the pad
+6,release,225,228,die is free as the jaw opens
+7,onset,179,183,moving jaw reaches its held angle with the die against the pad
+7,release,306,309,die is free as the jaw opens
+8,onset,106,110,moving jaw reaches its held angle with the die against the pad
+8,release,240,,no video for release
+9,onset,133,136,moving jaw reaches its held angle with the die against the pad
+9,release,255,258,die is free as the jaw opens

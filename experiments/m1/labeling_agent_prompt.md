@@ -9,6 +9,23 @@ You label contact ground truth for an offline benchmark (M1) of contact detector
 Read `CLAUDE.md` and `experiments/m1_data_notes.md` first. Then label every dataset listed below from
 the front-camera video only. Write the results as CSV files. Do not change any code or data.
 
+## Round 2 (relabel): what went wrong in round 1
+
+A first labeling round (kept in `experiments/m1/labels_round1/`, do NOT open it or copy from it) had
+these problems. Avoid them:
+- **Onset `t_b` too early.** Contact was often marked while the object was only close to the pad, or
+  resting next to it with a visible gap, or hidden. `t_b` must be a frame where the object is visibly
+  pressed against the pad: no gap at the seam, and the object is held there (by the hand in touch
+  trials, by the closed moving jaw in grasp trials). If the seam is hidden, `t_b` is the first frame
+  where contact is certain anyway (for grasp: the jaw has clearly clamped the object). Then `t_a` is
+  the last frame where you can still see a gap or the object is clearly away. Everything you cannot
+  decide goes inside the interval.
+- **Contact invented in the negatives.** `empty_none_1206_2158` and `jawblock_none_1206_2202` have no
+  contact by design (Thomas confirmed). Their label files are already done (header only). Do not
+  label them.
+- **Broken intervals.** One interval had `t_b` before `t_a`, one was 31 s wide. Check every row:
+  `t_a < t_b`, and look again at any interval wider than 90 frames (3 s).
+
 ## What you are labeling
 
 - The gripper has two jaws. The tactile pad is on the **fixed jaw**: a tan/gold laminated strip that stands
@@ -16,8 +33,10 @@ the front-camera video only. Write the results as CSV files. Do not change any c
   The **moving jaw** is black. It swings across the box and pushes the object against the pad.
 - Before labeling anything, look at the tap datasets: there a finger touches the pad directly, so they show
   you where the pad is. If what you see does not match this description, stop and report it.
-- **Contact = an object (or a finger, in tap trials) touches the pad.** The moving jaw touching the
-  object without the object touching the pad is NOT contact.
+- **Contact = an object (or a finger, in tap trials) is pressed against the pad with force:** clamped
+  by the closed moving jaw (grasp), or pushed onto the pad by the hand (touch), or pressed by the
+  finger (tap). An object that only rests against the pad or brushes it during placement is NOT
+  contact. The moving jaw touching the object without the object pressed on the pad is NOT contact.
 - Each dataset folder `data/m1/<name>` is one LeRobot dataset; each episode is one trial.
 
 ## Strict rule: video only
@@ -66,7 +85,7 @@ python tactile/m1_sheet.py sheet data/m1/<name> <EP> <S>:<E>[:<STEP>] --crop 360
 | tap_none_1206_2115, tap_none_1206_2205 | tap | A finger taps the pad several times. Label every tap (onset + release). These set the camera-to-tactile time offset, so be as precise as you can here. |
 | grasp_solder_1206_2119, grasp_sauce_1206_2128, grasp_paper_1206_2132, grasp_mcu_1206_2140, grasp_chess_up_1206_2144, grasp_dice_1206_2150, grasp_chess_flat_1206_2153 | grasp | Hand places the object on the pad, the moving jaw closes, holds, opens, hand takes the object away. Usually one onset and one release. Objects can fly out (chess_flat, dice ep 5): label what you see. |
 | touch_solder_1206_2124, touch_sauce_1206_2126, touch_paper_1206_2135, touch_mcu_1206_2137, touch_chess_up_1206_2147, touch_dice_1206_2148, touch_chess_flat_1206_2157 | touch | Hand pushes the object onto the pad and takes it away; the gripper does not close on it. |
-| empty_none_1206_2158, jawblock_none_1206_2202 | negative | No object. Expect no contact. Do the coarse pass anyway; if anything touches the pad, label it and add a note. If nothing touches the pad, write no rows for that episode. |
+| empty_none_1206_2158, jawblock_none_1206_2202 | negative | Already labeled (no contact). Skip. |
 
 Known exceptions:
 - grasp_dice_1206_2150 episode 8: the episode ends while the jaw is opening, so its release has no

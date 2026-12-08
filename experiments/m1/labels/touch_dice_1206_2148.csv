@@ -1,0 +1,11 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,78,87,"pips emerge beside the distal pad, seam occluded by fingers"
+0,release,204,208,occluded during pickup
+1,onset,103,109,hand picks the die up from a visible gap and brings it to distal pad
+1,release,340,343,occluded during pickup
+2,onset,79,91,occluded during placement until die becomes visible beside distal pad
+2,release,188,190,occluded briefly by fingers
+3,onset,113,140,
+3,release,317,330,
+4,onset,86,93,occluded during placement until die becomes visible beside pad base
+4,release,232,235,occluded during pickup

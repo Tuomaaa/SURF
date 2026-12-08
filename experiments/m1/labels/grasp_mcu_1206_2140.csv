@@ -1,0 +1,21 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,191,194,moving jaw reaches its held angle with the board seated against the pad
+0,release,256,259,moving jaw opens and unloads the board
+1,onset,159,164,moving jaw reaches its held angle with the board seated against the pad
+1,release,323,326,moving jaw opens and unloads the board
+2,onset,150,154,moving jaw reaches its held angle with the board seated against the pad
+2,release,217,221,moving jaw opens and unloads the board
+3,onset,150,154,moving jaw reaches its held angle with the board seated against the pad
+3,release,302,307,moving jaw opens and unloads the board
+4,onset,189,193,moving jaw reaches its held angle with the board seated against the pad
+4,release,284,289,moving jaw opens and unloads the board
+5,onset,174,178,moving jaw reaches its held angle with the board seated against the pad
+5,release,278,283,moving jaw opens and unloads the board
+6,onset,151,155,moving jaw reaches its held angle with the board seated against the pad
+6,release,203,207,moving jaw opens and unloads the board
+7,onset,138,143,moving jaw reaches its held angle with the board seated against the pad
+7,release,207,211,moving jaw opens and unloads the board
+8,onset,152,156,moving jaw reaches its held angle with the board seated against the pad
+8,release,293,297,moving jaw opens and unloads the board
+9,onset,150,154,moving jaw reaches its held angle with the board seated against the pad
+9,release,228,233,moving jaw opens and unloads the board

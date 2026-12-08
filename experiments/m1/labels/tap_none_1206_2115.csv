@@ -1,0 +1,9 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,111,120,thumb-pad seam is occluded by shadow
+0,release,123,128,occluded by thumb shadow
+0,onset,162,168,"thumb returns into the pad, occluded by shadow"
+0,release,188,193,motion blur
+1,onset,77,87,occluded by hand shadow
+1,release,118,122,occluded by hand shadow
+2,onset,59,69,"thumb advances over distal face, occluded by hand shadow"
+2,release,121,,contact at end of video

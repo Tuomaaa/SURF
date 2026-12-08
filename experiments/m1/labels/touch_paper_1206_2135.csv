@@ -1,0 +1,11 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,99,127,"hand presses paper folds onto the pad, seam partly occluded"
+0,release,411,418,occluded during lift
+1,onset,82,96,"hand presses paper folds onto the pad, seam partly occluded"
+1,release,292,298,occluded during lift
+2,onset,95,102,"hand presses paper folds onto the pad, seam partly occluded"
+2,release,301,307,occluded during lift
+3,onset,93,100,"hand presses paper folds onto the pad, seam partly occluded"
+3,release,244,247,occluded during lift
+4,onset,89,95,"hand presses paper folds onto the pad, seam partly occluded"
+4,release,263,269,occluded during lift

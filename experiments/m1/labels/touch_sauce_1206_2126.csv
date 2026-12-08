@@ -1,0 +1,11 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,93,100,"hand pushes cup toward pad, rear edge partly occluded"
+0,release,395,406,occluded during withdrawal
+1,onset,212,214,"hand pushes cup toward pad, rear edge partly occluded"
+1,release,360,365,occluded during withdrawal
+2,onset,47,63,"hand pushes cup toward pad, rear edge partly occluded"
+2,release,307,314,occluded during withdrawal
+3,onset,247,251,occluded by lid at distal tip during placement and repositioning
+3,release,420,426,occluded during withdrawal
+4,onset,94,106,"hand pushes cup toward pad, rear edge partly occluded"
+4,release,322,324,occluded; clip ends during withdrawal

@@ -1,0 +1,13 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,143,157,occluded by fingers as the flat piece reaches the pad
+0,release,377,380,occluded during pickup
+1,onset,121,132,"fingertips partly occlude first press, documented stall during hold"
+1,release,276,280,occluded during withdrawal
+2,onset,197,212,occluded by fingers as the flat piece reaches the pad
+2,release,371,375,hand pulls the piece away
+3,onset,127,141,occluded by fingers as the flat piece reaches the pad
+3,release,144,146,piece pivots away
+3,onset,218,224,occluded by fingers as the flat piece reaches the pad
+3,release,347,354,occluded during pickup
+4,onset,67,71,occluded by fingers as the flat piece reaches the pad
+4,release,191,194,occluded during pickup

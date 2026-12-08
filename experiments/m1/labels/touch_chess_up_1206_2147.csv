@@ -1,0 +1,11 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,176,204,occluded by fingers as the upright piece reaches the pad
+0,release,341,344,occluded during pickup
+1,onset,109,113,occluded by fingers as the upright piece reaches the pad
+1,release,289,293,piece moves into visible gap
+2,onset,114,123,occluded by fingers as the upright piece reaches the pad
+2,release,223,225,occluded during pickup
+3,onset,102,109,occluded by fingers as the upright piece reaches the pad
+3,release,266,270,occluded during pickup
+4,onset,94,107,occluded by fingers as the upright piece reaches the pad
+4,release,242,254,occluded during pickup

@@ -1,0 +1,21 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,243,247,"jaw finishes the staged closure, documented stall timing unresolved"
+0,release,419,423,moving jaw clears the upright piece
+1,onset,101,104,moving jaw reaches its held angle and traps the upright piece against the pad
+1,release,232,236,moving jaw clears the upright piece
+2,onset,136,140,moving jaw reaches its held angle and traps the upright piece against the pad
+2,release,265,270,moving jaw clears the upright piece
+3,onset,94,97,moving jaw reaches its held angle and traps the upright piece against the pad
+3,release,162,166,moving jaw clears the upright piece
+4,onset,145,149,moving jaw reaches its held angle and traps the upright piece against the pad
+4,release,201,206,moving jaw clears the upright piece
+5,onset,227,231,moving jaw reaches its held angle and traps the upright piece against the pad
+5,release,293,297,moving jaw clears the upright piece
+6,onset,227,231,moving jaw reaches its held angle and traps the upright piece against the pad
+6,release,292,299,moving jaw clears the upright piece
+7,onset,157,160,moving jaw reaches its held angle and traps the upright piece against the pad
+7,release,222,227,moving jaw clears the upright piece
+8,onset,125,129,moving jaw reaches its held angle and traps the upright piece against the pad
+8,release,235,241,moving jaw clears the upright piece
+9,onset,125,129,moving jaw reaches its held angle and traps the upright piece against the pad
+9,release,274,278,moving jaw clears the upright piece

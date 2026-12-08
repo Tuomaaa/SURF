@@ -1,0 +1,21 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,180,185,moving jaw holds the compressed paper against the fixed pad
+0,release,282,289,moving jaw opens and paper unfolds out of the clamp
+1,onset,230,234,moving jaw holds the compressed paper against the fixed pad
+1,release,317,325,moving jaw opens and the paper springs outward
+2,onset,258,263,moving jaw clamps the second paper placement against the fixed pad
+2,release,340,348,moving jaw opens and paper unfolds out of the clamp
+3,onset,148,153,moving jaw holds the compressed paper against the fixed pad
+3,release,305,313,moving jaw opens and paper unfolds out of the clamp
+4,onset,335,344,slow compression obscures the exact frame the jaw reaches its hold position
+4,release,416,423,moving jaw opens and paper unfolds out of the clamp
+5,onset,163,167,moving jaw holds the compressed paper against the fixed pad
+5,release,296,303,moving jaw opens and paper unfolds out of the clamp
+6,onset,139,151,paper compresses in stages before the jaw reaches its hold position
+6,release,238,244,moving jaw opens and paper unfolds out of the clamp
+7,onset,122,126,moving jaw holds the compressed paper against the fixed pad
+7,release,188,194,moving jaw opens and paper unfolds out of the clamp
+8,onset,139,143,moving jaw holds the compressed paper against the fixed pad
+8,release,232,238,moving jaw opens and paper unfolds out of the clamp
+9,onset,201,205,moving jaw holds the compressed paper against the fixed pad
+9,release,260,267,moving jaw opens and paper unfolds out of the clamp

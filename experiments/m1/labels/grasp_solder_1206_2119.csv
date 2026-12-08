@@ -1,0 +1,21 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,189,191,moving jaw seats the reel against the fixed pad
+0,release,312,314,occluded by reel flange or pickup hand
+1,onset,182,184,moving jaw seats the reel against the fixed pad
+1,release,364,366,occluded by reel flange or pickup hand
+2,onset,167,172,moving jaw seats the reel against the fixed pad
+2,release,310,312,occluded by reel flange or pickup hand
+3,onset,130,134,moving jaw seats the reel against the fixed pad
+3,release,287,289,occluded by reel flange or pickup hand
+4,onset,217,220,moving jaw seats the reel against the fixed pad
+4,release,375,379,moving jaw opens and the reel is visibly outside the clamp
+5,onset,133,135,moving jaw seats the reel against the fixed pad
+5,release,289,293,moving jaw opens and the reel is visibly outside the clamp
+6,onset,132,136,occluded by the placement hand during final seating of the reel
+6,release,234,237,moving jaw opens and the reel is visibly outside the clamp
+7,onset,121,124,moving jaw seats the reel against the fixed pad
+7,release,245,249,moving jaw opens as the hand approaches the reel
+8,onset,255,261,the reel rotates during slow closure before the jaw reaches the hold position
+8,release,396,400,occluded by the pickup hand's shadow as the jaw opens
+9,onset,178,181,the reel rotates during slow closure before the jaw reaches the hold position
+9,release,288,292,moving jaw opens and the reel is visibly outside the clamp

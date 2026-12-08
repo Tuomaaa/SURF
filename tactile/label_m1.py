@@ -11,7 +11,8 @@ of the methods under test, so the labels must not depend on them.
 Label intervals, not instants (frames inside an interval are don't-care in scoring):
     onset   t_a = last frame with clearly NO object-pad contact, t_b = first frame clearly IN contact
     release t_a = last frame clearly in contact (gripper still closed), t_b = first frame object clearly off the pad
-"Contact" = the object touches the pad (fixed jaw). A trial can have several onset/release events (tap trials too).
+"Contact" = the object is pressed against the pad (fixed jaw) with force: clamped by the jaw, or pushed
+by the hand. Resting or brushing during placement is not contact. A trial can have several onset/release events (tap trials too).
 
 Keys:
     d / a      next / previous frame          D / A    +10 / -10 frames
@@ -42,7 +43,11 @@ FIELDS = ["episode_index", "event", "t_a_frame", "t_b_frame", "note"]
 
 def load_episodes(ds):
     files = sorted(glob.glob(os.path.join(ds, "meta", "episodes", "*", "*.parquet")))
-    eps = pd.concat([pd.read_parquet(f) for f in files]).sort_values("episode_index")
+    columns = ["episode_index", "length"] + [
+        f"videos/{VIDEO_KEY}/{field}"
+        for field in ("chunk_index", "file_index", "from_timestamp", "to_timestamp")
+    ]
+    eps = pd.concat([pd.read_parquet(f, columns=columns) for f in files]).sort_values("episode_index")
     out = []
     for _, r in eps.iterrows():
         chunk = int(r[f"videos/{VIDEO_KEY}/chunk_index"])
@@ -79,7 +84,7 @@ def decode_episode(e, fps=30.0, jpeg=True):
 def load_labels(path):
     labels = {}
     if os.path.exists(path):
-        with open(path, newline="") as f:
+        with open(path, newline="", encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
                 ev = dict(event=r["event"], note=r["note"],
                           t_a=int(r["t_a_frame"]) if r["t_a_frame"] != "" else None,
@@ -91,7 +96,7 @@ def load_labels(path):
 def save_labels(path, labels):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
-    with open(tmp, "w", newline="") as f:
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(FIELDS)
         for ep in sorted(labels):

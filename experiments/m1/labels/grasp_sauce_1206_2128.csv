@@ -1,0 +1,21 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,164,169,moving jaw holds the cup against the fixed pad after seating
+0,release,307,314,moving jaw opens and the cup is no longer clamped
+1,onset,136,139,moving jaw holds the cup against the fixed pad after seating
+1,release,267,271,moving jaw opens and the cup is no longer clamped
+2,onset,160,164,moving jaw holds the cup against the fixed pad after seating
+2,release,274,282,moving jaw opens and the cup is no longer clamped
+3,onset,243,247,jaw reaches held angle after staged approach
+3,release,370,377,moving jaw opens and the cup is no longer clamped
+4,onset,156,161,moving jaw holds the cup against the fixed pad after seating
+4,release,243,248,moving jaw opens and the cup is no longer clamped
+5,onset,232,238,lid partly occludes the pad tip as the moving jaw settles
+5,release,332,336,moving jaw opens and the cup is no longer clamped
+6,onset,154,158,moving jaw holds the cup against the fixed pad after seating
+6,release,261,265,moving jaw opens and the cup is no longer clamped
+7,onset,142,146,moving jaw holds the cup against the fixed pad after seating
+7,release,274,278,moving jaw opens and the cup is no longer clamped
+8,onset,254,258,moving jaw holds the cup against the fixed pad after seating
+8,release,345,350,moving jaw opens and the cup is no longer clamped
+9,onset,190,195,"lid occludes part of the interface during final seating, documented stall timing unresolved"
+9,release,341,345,moving jaw opens and the cup is no longer clamped

@@ -5,9 +5,13 @@ Methods. All are causal and run over the continuous tactile stream of each datas
          No baseline, no hysteresis.
   B      Improved threshold: S = pad sum, slow baseline b (EMA, frozen while on), Schmitt trigger on
          S - b, OR gripper position error e = state - action > e_thr.
+         Stuck recovery (each fitted, can be off): while on, gripper open and S stable for stable_s seconds
+         -> re-baseline, off; and gripper opening through O_OPEN -> re-baseline, off.
   C_tac  2-state Bayes filter (HMM forward pass), p_t = P(contact | observations up to t).
          Observation: S - b only. Baseline frozen while p_t >= 0.5.
-  C      Same filter with tactile AND gripper: likelihood = h(S - b) * h(e, o), o = gripper opening.
+  C      Same filter with tactile AND gripper: likelihood = h(S - b) * h(e).
+  C_eo   Like C with h(e, o), o = gripper opening. o mostly encodes object width, so it does not
+         transfer to an unseen object (solder, the widest, fails under leave-one-object-out).
          Histogram likelihoods (naive Bayes over the two groups), fitted on the training folds.
          Transition rates from the training labels.
 Main result: no per-episode reset. Ablation "reset": B, C_tac and C set the baseline to the mean of the
@@ -51,9 +55,15 @@ B_TB = [2.0, 5.0, 15.0, 60.0, np.inf]
 B_HON = [20, 40, 60, 100, 150, 250, 400]
 B_RATIO = [0.3, 0.6, 1.0]
 B_ETHR = [5.0, 10.0, 15.0, np.inf]
+B_STABLE = [1.0, 2.0, 4.0, np.inf]  # re-baseline after S is stable this long with the gripper open (inf = off)
+B_STAB_TOL = [30.0]
+B_OPENREL = [False, True]  # gripper opening through O_OPEN -> re-baseline and off           # "stable" = S within this many counts of where it settled
+O_OPEN = 40.0                       # gripper state above this = open (closed on an object: about 16-27)
+MIN_SEG_S = 0.1                     # FP segments shorter than this are not counted (debounce)
 C_TB = [5.0, 15.0, 60.0]
-C_RATE = [1.0, 5.0, 25.0]
-C_W = [0.3, 0.6, 1.0]
+C_RATE = [1.0, 5.0, 25.0, 50.0, 100.0]
+C_W = [0.1, 0.2, 0.3, 0.6, 1.0]
+C_STRICT_P = 0.1  # *_strict variants: baseline updates only if p < this AND the gripper is open
 P0 = 0.01
 
 
@@ -208,13 +218,26 @@ def gate_array(D, E):
 # ---------------------------------------------------------------- detectors
 
 @njit(cache=True)
-def run_b(t, S, e, rst, b0, Tb, h_on, h_off, e_thr):
+def run_b(t, S, e, o, rst, b0, Tb, h_on, h_off, e_thr, stable_s, stab_tol, open_rel):
+    """Re-baseline rule: while on, if the gripper is open and S has stayed within stab_tol of one level
+    for stable_s seconds, take that level as the new baseline and switch off (stuck pad recovery).
+    open_rel: when the gripper opens (o rises through O_OPEN) while on, re-baseline and switch off."""
     n = len(S)
     out = np.zeros(n)
     b, on = b0, False
+    s_ref, t_stable = S[0], 0.0
     for i in range(n):
         if not np.isnan(rst[i]):
             b, on = rst[i], False
+        if abs(S[i] - s_ref) < stab_tol:
+            if i > 0:
+                t_stable += t[i] - t[i - 1]
+        else:
+            s_ref, t_stable = S[i], 0.0
+        if on and o[i] > O_OPEN and t_stable >= stable_s:
+            b, on = S[i], False
+        if open_rel and on and i > 0 and o[i - 1] <= O_OPEN < o[i]:
+            b, on = S[i], False
         dlt = S[i] - b
         if on:
             if dlt < h_off:
@@ -246,9 +269,12 @@ def delta_tf(t, S, gate, rst, b0, Tb):
 
 
 @njit(cache=True)
-def run_c(t, S, g_idx, rst, b0, Tb, ed, L1d, L0d, L1g, L0g, use_g, r01, r10, w):
+def run_c(t, S, o, g_idx, rst, b0, Tb, ed, L1d, L0d, L1g, L0g, use_g, r01, r10, w, upd_p, need_open):
+    """Returns p_t and the baseline b_t. The baseline updates when p < upd_p (and, if need_open,
+    the gripper is open)."""
     n = len(S)
     out = np.empty(n)
+    bl = np.empty(n)
     b, p = b0, P0
     for i in range(n):
         if not np.isnan(rst[i]):
@@ -266,9 +292,10 @@ def run_c(t, S, g_idx, rst, b0, Tb, ed, L1d, L0d, L1g, L0g, use_g, r01, r10, w):
         p = pp * l1 / (pp * l1 + (1.0 - pp) * l0)
         p = min(max(p, 1e-4), 1.0 - 1e-4)
         out[i] = p
-        if p < 0.5 and i > 0:
+        bl[i] = b
+        if p < upd_p and (not need_open or o[i] > O_OPEN) and i > 0:
             b += min(dt / Tb, 1.0) * (S[i] - b)
-    return out
+    return out, bl
 
 
 def ep_stats(outs, E):
@@ -317,11 +344,14 @@ def hist(idx, y, nb):
     return h1 / h1.sum(), h0 / h0.sum()
 
 
-def fit_c(dsets, E, folds, rst_all, use_g, dtf):
+def fit_c(dsets, E, folds, rst_all, grip, dtf, strict=False):
+    """grip: 'none' (tactile only), 'e' (position error), 'eo' (position error x opening, 2-D)."""
+    use_g = grip != "none"
     """Per fold: histograms + rates from training episodes, then the best (Tb, rate, w) by train Brier.
     Returns per-fold full-stream outputs for every dataset and the chosen parameters."""
     fold_of = np.array([x["fold"] for x in E])
-    res, chosen = {}, {}
+    res, chosen, bls = {}, {}, {}
+    upd_p = C_STRICT_P if strict else 0.5
     for f in folds:
         trE = [x for x in E if x["fold"] != f]
         g = np.concatenate([x["gt"] for x in trE])
@@ -329,7 +359,8 @@ def fit_c(dsets, E, folds, rst_all, use_g, dtf):
         y = g[v].astype(int)
         e_all = np.concatenate([dsets[x["di"]]["e"][x["i0"]:x["i1"]] for x in trE])[v]
         o_all = np.concatenate([dsets[x["di"]]["o"][x["i0"]:x["i1"]] for x in trE])[v]
-        ee, oe = edges(e_all, 10), edges(o_all, 10)
+        ee = edges(e_all, 10)
+        oe = edges(o_all, 10) if grip == "eo" else np.zeros(0)
         ng = (len(ee) + 1) * (len(oe) + 1)
         gi = np.searchsorted(ee, e_all) * (len(oe) + 1) + np.searchsorted(oe, o_all)
         L1g, L0g = hist(gi, y, ng)
@@ -351,14 +382,15 @@ def fit_c(dsets, E, folds, rst_all, use_g, dtf):
             L1d, L0d = hist(np.searchsorted(ed, dl), y, len(ed) + 1)
             for rm in C_RATE:
                 for w in C_W:
-                    outs = [run_c(D["t"], D["S"], g_idx[k], rst_all[k], D["b0"], Tb, ed, L1d, L0d, L1g, L0g,
-                                  use_g, r01 * rm, r10 * rm, w) for k, D in enumerate(dsets)]
+                    ob = [run_c(D["t"], D["S"], D["o"], g_idx[k], rst_all[k], D["b0"], Tb, ed, L1d, L0d, L1g, L0g,
+                                use_g, r01 * rm, r10 * rm, w, upd_p, strict) for k, D in enumerate(dsets)]
+                    outs = [x[0] for x in ob]
                     st = ep_stats(outs, E)[fold_of != f].sum(0)
                     brier = st[4] / st[5]
                     if best is None or brier < best[0]:
-                        best = (brier, outs, dict(Tb=Tb, rate_mult=rm, w=w, r01=r01, r10=r10))
-        res[f], chosen[f] = best[1], best[2]
-    return res, chosen
+                        best = (brier, outs, dict(Tb=Tb, rate_mult=rm, w=w, r01=r01, r10=r10), [x[1] for x in ob])
+        res[f], chosen[f], bls[f] = best[1], best[2], best[3]
+    return res, chosen, bls
 
 
 # ---------------------------------------------------------------- metrics
@@ -398,8 +430,14 @@ def evaluate(name, preds, dsets, E, stuck_thr):
         for a, b, s1 in x["onsets"]:
             on = first_time(tt, dec, a, s1)
             x["_onset_lat"].append(np.inf if on is None else max(0.0, on - b))
-        x["_fp_segments"] = int(np.sum(np.diff(dec.astype(int), prepend=0) == 1)) if x["typ"] in NEG else 0
-        x["_minutes"] = (T1 - tt[0]) / 60 if len(tt) else 0
+        # FP segment = a run of "contact" decisions that never overlaps GT contact or a don't-care interval
+        g = x["gt"]
+        edge = np.diff(np.concatenate([[0], dec.astype(int), [0]]))
+        starts, ends = np.where(edge == 1)[0], np.where(edge == -1)[0]
+        x["_fp_segments"] = int(sum(np.all(g[s0:s1] == 0) and tt[s1 - 1] - tt[s0] >= MIN_SEG_S
+                                    for s0, s1 in zip(starts, ends)))
+        dtt = np.diff(tt, append=tt[-1]) if len(tt) else tt
+        x["_minutes"] = dtt[g == 0].sum() / 60
     R = pd.DataFrame(rel)
     for gname, idx in groups.items():
         if not idx:
@@ -412,10 +450,8 @@ def evaluate(name, preds, dsets, E, stuck_thr):
         row = dict(method=name, group=gname, n_ep=len(idx), brier=np.mean((p - g) ** 2),
                    fpr=np.mean(dec[g == 0]) if (g == 0).any() else np.nan,
                    fnr=np.mean(~dec[g == 1]) if (g == 1).any() else np.nan)
-        if gname in ("neg", "all"):
-            neg = [j for j in idx if E[j]["typ"] in NEG]
-            mins = sum(E[j]["_minutes"] for j in neg)
-            row["fp_seg_per_min_neg"] = sum(E[j]["_fp_segments"] for j in neg) / mins if mins else np.nan
+        mins = sum(E[j]["_minutes"] for j in idx)
+        row["fp_seg_per_min"] = sum(E[j]["_fp_segments"] for j in idx) / mins if mins else np.nan
         n_on = sum(len(E[j]["spans"]) for j in idx)
         if n_on:
             ol = np.concatenate([E[j]["_onset_lat"] for j in idx if E[j]["_onset_lat"]] or [[]])
@@ -531,6 +567,7 @@ def main():
     ap.add_argument("--offset_ms", type=float, help="camera to tactile offset; default: from tap labels")
     ap.add_argument("--stuck_thr", type=float, default=100, help="S above pre-contact level 0.5-1.5 s after release")
     ap.add_argument("--fake-labels", action="store_true", help="smoke test with labels made from S")
+    ap.add_argument("--skip-reset", action="store_true", help="skip the per-episode reset ablation (faster)")
     ap.add_argument("--plot", action="append", default=[], help="DATASET:EPISODE")
     a = ap.parse_args()
 
@@ -582,24 +619,37 @@ def main():
     results["A"] = test_preds({f: outsA(cfgA[bestA[f]]) for f in folds})
     params["A"] = {f: dict(tau=cfgA[bestA[f]][0], m=cfgA[bestA[f]][1]) for f in folds}
 
-    cfgB = [(tb, h, r, et) for tb in B_TB for h in B_HON for r in B_RATIO for et in B_ETHR]
-    for variant, R in (("", no_rst), ("+reset", rst)):
+    cfgB = [(tb, h, r, et, st, tol, orl) for tb in B_TB for h in B_HON for r in B_RATIO for et in B_ETHR
+            for st in B_STABLE for tol in B_STAB_TOL for orl in B_OPENREL]
+    baselines = {}
+    for variant, R in (("", no_rst), ("+reset", rst))[:1 if a.skip_reset else 2]:
         def outsB(c, R=R):
-            return [run_b(D["t"], D["S"], D["e"], R[k], D["b0"], c[0], c[1], c[1] * c[2], c[3])
+            return [run_b(D["t"], D["S"], D["e"], D["o"], R[k], D["b0"], c[0], c[1], c[1] * c[2], c[3], c[4], c[5], c[6])
                     for k, D in enumerate(dsets)]
         bestB = fit_grid(cfgB, outsB, E, folds)
         results["B" + variant] = test_preds({f: outsB(cfgB[bestB[f]]) for f in folds})
         params["B" + variant] = {f: dict(Tb=cfgB[bestB[f]][0], h_on=cfgB[bestB[f]][1],
-                                         h_off_ratio=cfgB[bestB[f]][2], e_thr=cfgB[bestB[f]][3]) for f in folds}
+                                         h_off_ratio=cfgB[bestB[f]][2], e_thr=cfgB[bestB[f]][3],
+                                         stable_s=cfgB[bestB[f]][4], stab_tol=cfgB[bestB[f]][5],
+                                         open_rel=cfgB[bestB[f]][6]) for f in folds}
         gates = [gate_array(D, [x for x in E if x["di"] == k]) for k, D in enumerate(dsets)]
         dtf = {Tb: [delta_tf(D["t"], D["S"], gates[k], R[k], D["b0"], Tb) for k, D in enumerate(dsets)]
                for Tb in C_TB}
-        for m, use_g in (("C_tac", False), ("C", True)):
-            outs, ch = fit_c(dsets, E, folds, R, use_g, dtf)
+        for m, grip, strict in (("C_tac", "none", False), ("C", "e", False), ("C_eo", "eo", False)):
+            outs, ch, bl = fit_c(dsets, E, folds, R, grip, dtf, strict)
             results[m + variant] = test_preds(outs)
+            baselines[m + variant] = test_preds(bl)
             params[m + variant] = ch
         print(f"  fitted variant '{variant or 'continuous'}'")
 
+    os.makedirs(a.out, exist_ok=True)
+    import pickle
+    with open(os.path.join(a.out, "preds.pkl"), "wb") as f:  # per-episode test outputs, for later breakdowns
+        pickle.dump(dict(offset=d, results=results, baselines=baselines, episodes=[
+            dict(ds=x["ds"], ep=x["ep"], typ=x["typ"], obj=x["obj"], fold=x["fold"], gt=x["gt"],
+                 t=dsets[x["di"]]["t"][x["i0"]:x["i1"]], S=dsets[x["di"]]["S"][x["i0"]:x["i1"]],
+                 o=dsets[x["di"]]["o"][x["i0"]:x["i1"]], e=dsets[x["di"]]["e"][x["i0"]:x["i1"]],
+                 onsets=x["onsets"], releases=x["releases"]) for x in E]), f)
     summ, objs, rels = [], [], []
     for name, P in results.items():
         r, o, rl = evaluate(name, P, dsets, E, a.stuck_thr)

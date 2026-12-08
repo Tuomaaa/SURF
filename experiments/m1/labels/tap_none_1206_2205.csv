@@ -1,0 +1,11 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,122,129,thumb settles against the distal pad
+0,release,188,198,occluded during repositioning
+0,onset,200,205,occluded during repositioning
+0,release,245,249,motion blur
+0,onset,262,265,thumb returns against the pad
+0,release,271,275,motion blur
+1,onset,48,56,"thumb approaches the pad base, occluded by hand shadow"
+1,release,111,115,occluded by thumb shadow
+2,onset,39,44,thumb presses the pad face
+2,release,105,109,motion blur

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M1 Label Review</title>
+  <link rel="stylesheet" href="/review.css">
+  <script src="/review.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><h1>M1 Label Review</h1></div>
+    <div class="export-actions">
+      <button id="export" type="button" disabled>导出当前 CSV</button>
+      <button id="export-all" type="button" class="primary" disabled>导出全部 CSV（ZIP）</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <label class="section-label" for="datasets">Dataset</label>
+      <select id="datasets" aria-label="Dataset"></select>
+      <div id="jawblock" class="review-note" hidden>
+        <p>Jawblock 复核稿已按你的判断预填为全组无接触。</p>
+        <button id="all-negative" type="button">整组标为无接触</button>
+      </div>
+      <div class="section-label episodes-heading">Episodes <span id="count"></span></div>
+      <nav id="episodes" aria-label="Episodes"></nav>
+    </aside>
+
+    <section class="viewer" aria-label="Front-camera 视频">
+      <div class="section-heading">
+        <h2 id="episode-title">Front camera</h2>
+        <div class="segmented" aria-label="视角">
+          <button id="full" type="button" aria-pressed="true">全幅</button>
+          <button id="crop" type="button" aria-pressed="false">夹爪放大</button>
+        </div>
+      </div>
+      <div class="screen">
+        <canvas id="frame" width="1280" height="720" aria-label="当前视频帧"></canvas>
+        <div id="loading" class="screen-status" role="status">读取 dataset…</div>
+        <output id="timecode" class="timecode"></output>
+      </div>
+      <div id="transport" class="transport">
+        <div class="timeline" id="timeline">
+          <div id="ranges" aria-hidden="true"></div>
+          <input id="position" type="range" min="0" max="0" value="0" aria-label="帧位置" disabled>
+        </div>
+        <div class="transport-row">
+          <div class="play-controls">
+            <button type="button" data-step="-10">−10</button>
+            <button type="button" data-step="-1" aria-label="上一帧">←</button>
+            <button type="button" id="play" aria-label="播放">播放</button>
+            <button type="button" data-step="1" aria-label="下一帧">→</button>
+            <button type="button" data-step="10">+10</button>
+          </div>
+          <label class="frame-jump">跳到帧 <input id="jump" type="number" min="0" step="1" value="0" disabled></label>
+        </div>
+      </div>
+      <p class="shortcuts"><kbd>Space</kbd> 播放 / 暂停 <kbd>←</kbd> <kbd>→</kbd> 逐帧 <kbd>Shift</kbd> + 方向键 跳 10 帧</p>
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <aside class="inspection" aria-label="标注对照">
+      <section class="panel">
+        <div class="section-heading"><h2>源标注</h2><span class="chip">只读</span></div>
+        <div id="source" class="source-labels"></div>
+        <div id="history" class="history" hidden></div>
+      </section>
+      <section class="panel review-panel">
+        <div class="section-heading"><h2>你的复核稿</h2><span id="verdict" class="chip"></span></div>
+        <div class="review-actions">
+          <button id="negative" type="button" disabled>无接触</button>
+          <button id="restore" type="button" disabled>采用源标注</button>
+        </div>
+        <div id="draft" class="draft-labels"></div>
+        <div class="review-actions">
+          <button id="add" type="button" disabled>＋ 接触区间</button>
+          <button id="exclude" type="button" disabled>排除</button>
+        </div>
+        <p id="draft-hint" class="muted"></p>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

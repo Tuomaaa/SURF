@@ -1,0 +1,17 @@
+episode_index,event,t_a_frame,t_b_frame,note
+0,onset,322,327,moving jaw reaches its held angle with the piece trapped against the pad
+0,release,515,523,piece rolls clear while the moving jaw opens
+1,onset,156,162,moving jaw reaches its held angle with the piece trapped against the pad
+1,release,345,351,moving jaw clears the flat piece
+2,onset,82,86,moving jaw reaches its held angle with the piece trapped against the pad
+2,release,216,220,moving jaw clears the flat piece
+3,onset,106,110,moving jaw reaches its held angle with the piece trapped against the pad
+3,release,203,209,"jaw releases the piece, subsequent pad-side bump has no closing jaw"
+6,onset,155,160,"jaw settles after the piece rotates, documented stall timing unresolved"
+6,release,283,288,moving jaw clears the flat piece
+7,onset,89,94,moving jaw reaches its held angle with the piece trapped against the pad
+7,release,233,237,"piece rolls clear, subsequent pad-side bump has no closing jaw"
+8,onset,115,121,moving jaw reaches its held angle with the piece trapped against the pad
+8,release,234,239,moving jaw clears the flat piece
+9,onset,168,173,"jaw settles after the piece rotates, documented stall timing unresolved"
+9,release,275,280,moving jaw clears the flat piece
